@@ -1,23 +1,22 @@
-# smart-pension-service
+# 班级作业提交管理系统
 
-## 项目介绍
+## 项目目标
+通过开发一个完整的班级作业提交管理系统，综合运用 Spring Boot 核心技术，包括 Web 开发、数据库操作、文件上传、会话管理、权限控制等知识点，提升实际项目开发能力。
 
-1. 名称：智慧养老服务平台
-2. 主要功能
-   - 登录注册
-   - 检索养老服务
-   - 热门推荐
+## 项目结构
+- `homework-system`：基于 Spring Boot 的后端模块，实现登录、作业上传、提交状态查看等功能。使用 MyBatis 进行数据库访问，并结合 H2 内存数据库便于本地测试。
+- 其余目录（如 `node`、`ssm`、`vue`）为原始仓库内容，可忽略。
 
-## 技术架构
+## 功能概要
+1. 用户登录：学生使用学号登录，班长使用 admin 身份登录并拥有管理员权限。
+2. 作业提交：支持 PDF、Word、ZIP 等格式的文件上传，记录提交时间并防止重名。
+3. 提交状态查看：学生只能查看自己的提交记录，班长可查看全班提交与未提交名单。
 
-1. 前端基于 vue 及 vue-router、vuex、组件库 iview ui
-2. 使用 Node 转发请求，访问 Java api 接口
-3. 后端采用 Java Web SSM 框架
+## 运行与测试
+进入 `homework-system` 目录后执行：
 
-## 开发环境
+```bash
+mvn test
+```
 
-1. vue：vue-cli 3
-2. node：Node.js 12.5
-3. java：jdk8
-4. database：mySql 5.7
-5. tool：idea + vs code
+运行时将下载所需依赖，使用嵌入的 H2 数据库和 `schema.sql`、`data.sql` 初始化测试数据。
